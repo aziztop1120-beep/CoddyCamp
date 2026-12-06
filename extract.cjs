@@ -1,0 +1,11 @@
+const fs = require('fs');
+const t = fs.readFileSync(process.argv[2], 'utf8');
+const css = t.split('<style>')[1].split('</style>')[0];
+const a = t.indexOf('var MENTORS=');
+const b = t.indexOf('var STATS=');
+const e = t.indexOf('\n', b);
+const data = t.slice(a, e).replace(/^var ([A-Z]+)=/gm, 'export const $1=');
+fs.mkdirSync('src', { recursive: true });
+fs.writeFileSync('src/index.css', css);
+fs.writeFileSync('src/data.js', data + '\n');
+console.log('Tayyor: src/index.css va src/data.js yaratildi');
